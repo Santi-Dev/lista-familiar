@@ -98,4 +98,4 @@ un administrador o, si no hay, quien lleva más tiempo (`leave_family_group`).
 2. Si necesita datos nuevos: añade el método a `Backend`, impleméntalo en `SupabaseBackend` y en `InMemoryBackend`,
    y expón el caso de uso en el store. Si hace falta una tabla, columna o regla, crea una migración nueva.
 3. Añade tests del store en `ListaFamiliarTests/StoreTests.swift`.
-4. Regístrala en `Preview/PreviewScreen.swift`, en `ScreenSnapshotTests` y en `.github/workflows/ios-preview.yml`.
+4. Regístrala en `Preview/PreviewScreen.swift`, en `ScreenSnapshotTests` y en la lista por defecto de `scripts/screenshots.sh`.

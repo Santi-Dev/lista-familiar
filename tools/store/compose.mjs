@@ -1,6 +1,6 @@
 // Compone las imágenes del carrusel de la App Store: captura de la app + titular sobre fondo de marca.
 // Uso: node compose.mjs [carpetaCapturas=raw] [carpetaSalida=out] [claro|oscuro=claro]
-// Entrada: <carpetaCapturas>/<pantalla>-light.png (o -dark.png), las que genera el workflow ios-preview.
+// Entrada: <carpetaCapturas>/<pantalla>-light.png (o -dark.png), las que genera scripts/screenshots.sh.
 // Salida:  <carpetaSalida>/<tamaño>/NN-<pantalla>.jpg para cada tamaño de store.json (iPhone 6,9" y 6,3"),
 //          sin transparencia (requisito de App Store Connect).
 import { chromium } from "playwright-core";
@@ -14,16 +14,14 @@ const outDir = resolve(here, process.argv[3] ?? "out");
 const mode = (process.argv[4] ?? "claro") === "oscuro" ? "dark" : "light";
 const config = JSON.parse(readFileSync(join(here, "store.json"), "utf8"));
 
-// Navegador instalado en el sistema (Edge en Windows, Chrome si no): no hace falta descargar Chromium.
+// Navegador instalado en el Mac: no hace falta descargar Chromium.
 const candidates = [
-  "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe",
-  "C:/Program Files/Microsoft/Edge/Application/msedge.exe",
-  "C:/Program Files/Google/Chrome/Application/chrome.exe",
   "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
-  "/usr/bin/google-chrome",
+  "/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge",
+  "/Applications/Brave Browser.app/Contents/MacOS/Brave Browser",
 ];
 const executablePath = candidates.find(existsSync);
-if (!executablePath) throw new Error("No encuentro Edge ni Chrome instalados.");
+if (!executablePath) throw new Error("No encuentro Chrome, Edge ni Brave en /Applications.");
 
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
 const { baseWidth: BW, baseHeight: BH } = config;
@@ -36,7 +34,7 @@ const html = ({ title, subtitle, dataUrl, width, height }) => `<!doctype html><h
   html, body { width: ${width}px; height: ${height}px; overflow: hidden; background: #1c573a; }
   .stage { position: absolute; left: 0; top: 0; width: ${BW}px; height: ${BH}px; overflow: hidden;
     transform-origin: 0 0; transform: scale(${width / BW}, ${height / BH});
-    font-family: "Nunito", ui-rounded, "Segoe UI Variable", system-ui, sans-serif; color: #fff;
+    font-family: "Nunito", ui-rounded, system-ui, sans-serif; color: #fff;
     background: radial-gradient(1200px 900px at 85% 8%, rgba(255,255,255,.20), transparent 60%),
                 linear-gradient(165deg, #3d9c66 0%, #2E7D4F 48%, #1c573a 100%); }
   .dot { position: absolute; border-radius: 50%; background: rgba(255,255,255,.07); }

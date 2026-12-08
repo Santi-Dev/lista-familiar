@@ -27,9 +27,10 @@ las mismas listas en tiempo real.
 │   ├── ListaFamiliarTests/       Swift Testing (modelos y stores) + snapshots de pantallas (XCTest)
 │   └── Snapshots/                Imágenes de referencia de los snapshots (las graba el CI)
 ├── supabase/migrations/          Esquema SQL, RLS, funciones RPC y Realtime
-├── scripts/preview.sh            Lanza el CI y descarga las capturas
-├── .github/workflows/            ios-preview, snapshots, testflight, build-ipa, backend-tests, pages
-├── mock/index.html               Maqueta HTML de referencia
+├── scripts/screenshots.sh        Capturas de las pantallas en el simulador (claro y oscuro)
+├── tools/                        Icono (Swift) y carrusel de la App Store (Node)
+├── site/                         Soporte, privacidad y recuperar contraseña (GitHub Pages)
+├── .github/workflows/            snapshots, testflight, backend-tests, pages
 └── docs/                         ARCHITECTURE.md, TESTS.md, TESTFLIGHT.md, APPSTORE.md
 ```
 
@@ -57,7 +58,7 @@ Detalles y ejemplos en [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 ## Desarrollo en Mac
 
-1. Abre `ios/ListaFamiliar.xcodeproj` en Xcode 26 o posterior.
+1. Abre `ios/ListaFamiliar.xcodeproj` en Xcode 26 o posterior (`open ios/ListaFamiliar.xcodeproj`).
 2. Elige el esquema **ListaFamiliar** y un simulador, y ejecuta (⌘R).
 3. Para dispositivo real, elige tu equipo en *Signing & Capabilities*.
 
@@ -90,23 +91,22 @@ Ver [docs/TESTS.md](docs/TESTS.md).
 
 Los cambios de esquema van en un archivo nuevo `supabase/migrations/00N_descripcion.sql`, nunca editando los anteriores.
 
-## Capturas desde CI
+## Capturas en el simulador
 
 ```bash
-bash scripts/preview.sh              # todas las pantallas
-bash scripts/preview.sh lists detail # solo algunas
+scripts/screenshots.sh                                # todas las pantallas, iPhone 17
+scripts/screenshots.sh lists detail                   # solo algunas
+scripts/screenshots.sh -d "iPhone 17 Pro Max" welcome # otro simulador (App Store: 1320×2868)
 ```
 
-El script sube la rama, lanza `ios-preview`, espera y descarga los PNG (claro y oscuro) en
-`previews/run-<id>/ios-preview/`. Si la compilación falla, deja `errors.txt`.
-
-Pantallas disponibles: `welcome login register family-setup lists detail settings create-list item-form`.
+Compila, instala y captura cada pantalla en claro y oscuro en `build/screenshots/<pantalla>-<light|dark>.png`.
+Pantallas: `welcome login register family-setup lists detail settings create-list item-form`.
 Se renderizan con `InMemoryBackend` (datos de ejemplo, sin red) mediante `-PREVIEW_SCREEN <nombre>`.
-Al añadir una pantalla nueva, regístrala en `Preview/PreviewScreen.swift` y en el workflow.
+Al añadir una pantalla nueva, regístrala en `Preview/PreviewScreen.swift`, en `ScreenSnapshotTests` y en el script.
 
 ## Publicar en TestFlight
 
-Workflow `testflight.yml` (manual). Requiere cuenta de Apple Developer y 4 secrets de GitHub.
+Desde Xcode (Product → Archive → Distribute App) o con el workflow `testflight.yml` (manual, 4 secrets de GitHub).
 Pasos completos en [docs/TESTFLIGHT.md](docs/TESTFLIGHT.md).
 
 ## Convenciones
@@ -117,4 +117,4 @@ Pasos completos en [docs/TESTFLIGHT.md](docs/TESTFLIGHT.md).
 - Colores del catálogo de assets (`Color.brand`, `.highlight`, `.surface`…), espaciados y radios de `Theme`.
   La tipografía (Plus Jakarta Sans para titulares e Inter para el cuerpo, de `Resources/Fonts`) se registra al arrancar y se aplica una vez en la raíz.
 - Textos de interfaz en español, en tono de «tú». Los nombres de código en inglés.
-- Cambios de UI: actualizar `mock/index.html`, revisar los `#Preview` o las capturas del CI.
+- Cambios de UI: revisar los `#Preview`, ejecutar en el simulador y pasar los snapshots.

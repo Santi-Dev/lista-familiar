@@ -1,6 +1,9 @@
-# Subir a TestFlight desde Windows
+# Subir a TestFlight
 
-El workflow `.github/workflows/testflight.yml` compila en un runner macOS de GitHub, firma con
+Dos caminos:
+- **Desde Xcode** (lo más directo en el Mac): elige *Any iOS Device (arm64)* → Product → **Archive** → Organizer →
+  **Distribute App** → *App Store Connect* → *Upload*. Necesita tu equipo en *Signing & Capabilities* y los pasos 1–3 de abajo.
+- **Desde GitHub Actions**: el workflow `.github/workflows/testflight.yml` compila en un runner macOS de GitHub, firma con
 firma automática (API key de App Store Connect) y sube la build a TestFlight.
 
 ## Lo que tienes que hacer tú (una sola vez)
