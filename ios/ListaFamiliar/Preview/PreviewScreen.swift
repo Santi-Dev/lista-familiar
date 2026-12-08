@@ -1,7 +1,7 @@
 import SwiftUI
 
-/// Pantallas que se pueden mostrar sueltas con `-PREVIEW_SCREEN <nombre>` (capturas de CI)
-/// y en los tests de snapshots. Al añadir una pantalla, añádela aquí y en `.github/workflows/ios-preview.yml`.
+/// Pantallas que se pueden mostrar sueltas con `-PREVIEW_SCREEN <nombre>` (`scripts/screenshots.sh`)
+/// y en los tests de snapshots. Al añadir una pantalla, añádela aquí, en `ScreenSnapshotTests` y en `scripts/screenshots.sh`.
 enum PreviewScreen: String, CaseIterable, Sendable {
     case welcome
     case login

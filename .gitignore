@@ -4,15 +4,13 @@ xcuserdata/
 ios/build/
 DerivedData/
 
-# Capturas descargadas de CI
-previews/
+# Salida local (DerivedData y capturas de scripts/screenshots.sh)
+build/
 
 # Secretos y sistema
 .env
 *.p8
 .DS_Store
-*.ipa
-ipa/
 supabase/.temp/
 supabase/.branches/
 node_modules/

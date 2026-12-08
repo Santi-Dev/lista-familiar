@@ -47,7 +47,7 @@ Nota: a partir de abril de 2027 Apple pedirá también capturas "iPhone Duo" par
 ### Requisitos de la app (estado)
 | Requisito | Estado | Detalle |
 |---|---|---|
-| **Borrar la cuenta desde la app** (guideline 5.1.1(v)) | Hecho (migración 003 aplicada en producción) | Ajustes → "Eliminar mi cuenta" + `supabase/migrations/003_delete_account.sql`. Aplicada con `npx.cmd supabase db push --remote`. Las pruebas corren en CI sobre un Supabase local (`backend-tests`) |
+| **Borrar la cuenta desde la app** (guideline 5.1.1(v)) | Hecho (migración 003 aplicada en producción) | Ajustes → "Eliminar mi cuenta" + `supabase/migrations/003_delete_account.sql`. Aplicada con `supabase db push`. Las pruebas corren en CI sobre un Supabase local (`backend-tests`) |
 | **Manifiesto de privacidad** | Hecho | `ios/ListaFamiliar/Resources/PrivacyInfo.xcprivacy` (sin rastreo; correo, nombre, ID de usuario y listas, para el funcionamiento de la app). Si App Store Connect avisa de alguna API de "razón requerida" tras subir a TestFlight, se añade aquí |
 | **Política de privacidad y URL de soporte** | Borradores listos en `site/` | Falta tu correo de contacto y activar GitHub Pages (workflow `pages`) |
 | Cifrado de exportación | Hecho | `ITSAppUsesNonExemptEncryption = false` |
@@ -75,12 +75,12 @@ Nota: a partir de abril de 2027 Apple pedirá también capturas "iPhone Duo" par
   si añades recuperación de contraseña o confirmación de correo.
 - Revisa las políticas RLS cada vez que cambie el esquema (los snapshots no las cubren).
 
-## 5. Generar las imágenes de la tienda (desde Windows)
-1. **Capturar** en un iPhone 17 Pro Max (1320×2868). El compositor genera también el tamaño de 1206×2622 a partir de esas mismas capturas. Actions → `ios-preview` → Run workflow, con
-   `device = iPhone 17 Pro Max` y `screens = welcome lists detail item-form settings`. Descarga el artefacto `ios-preview`
-   y copia los `*-light.png` a `tools/store/raw/`.
-   (Con `scripts/preview.sh` o `gh run download` también sirve.) En este modo las fechas de ejemplo son recientes ("hace 2 horas").
-2. **Componer el carrusel**: `cd tools/store && npm install && node compose.mjs` (usa el Edge o Chrome instalado).
+## 5. Generar las imágenes de la tienda
+1. **Capturar** en el simulador del iPhone 17 Pro Max (1320×2868); el compositor genera también 1206×2622 a partir de ellas:
+   `scripts/screenshots.sh -d "iPhone 17 Pro Max" welcome lists detail item-form settings`
+   y copia los PNG de `build/screenshots/` a `tools/store/raw/` (`mkdir -p tools/store/raw && cp build/screenshots/*.png tools/store/raw/`).
+   Con `-PREVIEW_SCREEN` las fechas de ejemplo son recientes ("hace 2 horas").
+2. **Componer el carrusel**: `cd tools/store && npm install && node compose.mjs` (usa el Chrome, Edge o Brave instalado).
    Para la versión oscura: `node compose.mjs raw out-oscuro oscuro`.
 3. Los textos de cada diapositiva están en `tools/store/store.json`. Salen en `tools/store/out/<tamaño>/*.jpg`, sin
    transparencia, en `out/iphone-6.9/` (1320×2868) y `out/iphone-6.3/` (1206×2622), listas para subir a App Store Connect.
